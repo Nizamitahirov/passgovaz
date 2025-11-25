@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="program_title">Highly Skilled Migrant Program</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Loqo şriftinə daha yaxın stildir: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Birbank Brand Colors */
+        :root {
+            --color-primary: #E30613; /* Birbank Red (Deep bright red) */
+            --color-secondary: #A00000; /* Darker Red/Maroon for contrast */
+            --color-text-dark: #333;
+            --font-logo: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Gradient Background: Dark Red to Birbank Red */
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 70px; /* Fixed nav bar üçün yer */
+        }
+
+        /* --- POPUP (MODAL) STYLES START --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Qaranlıq fon */
+            backdrop-filter: blur(8px); /* Blur effekti */
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            color: var(--color-primary);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-popup:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-header h2 {
+            color: var(--color-primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            font-size: 0.95em;
+            color: #444;
+        }
+
+        .modal-text p {
+            margin-bottom: 15px;
+        }
+
+        .text-highlight {
+            color: var(--color-primary); /* Şəkildəki qırmızı mətn */
+            font-weight: 600;
+        }
+
+        .modal-benefits h4 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .modal-benefits ul {
+            list-style: none;
+        }
+
+        .modal-benefits li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .modal-benefits li::before {
+            content: '✔'; /* Checkmark */
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .modal-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .modal-btn {
+            background: #b00000; /* Şəkildəki tünd qırmızı */
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(176, 0, 0, 0.3);
+        }
+
+        .modal-btn:hover {
+            background: #d00000;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .modal-content {
+                padding: 25px;
+            }
+        }
+        /* --- POPUP STYLES END --- */
+
+        /* Language Switcher & Logo Bar (Fixed Top) */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* UPDATED HEADER STYLE */
+        .birbank-logo {
+            font-family: var(--font-logo);
+            font-size: 1.2em; 
+            font-weight: 600;
+            color: #333; /* Dark gray text */
+            display: flex;
+            align-items: center;
+
+            padding-left: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+        .lang-switcher button {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+        .lang-switcher button:hover, .lang-switcher button.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-secondary);
+            box-shadow: 0 2px 10px rgba(227, 6, 19, 0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideDown 0.8s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: var(--color-secondary);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+        .card-row {
+            margin-bottom: 30px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--color-primary);
+        }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        .card-title {
+            font-size: 1.5em;
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #ffe6e8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .benefit-item:hover {
+            background: #ffcccc;
+            transform: translateX(5px);
+        }
+        .benefit-icon {
+            min-width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        .criteria-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        .criteria-table tr {
+            background: #ffe6e8;
+            transition: all 0.3s ease;
+        }
+        .criteria-table tr:hover {
+            background: #ffcccc;
+            transform: scale(1.02);
+        }
+        .criteria-table td {
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .criteria-table td:first-child {
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+        .criteria-table td:last-child {
+            text-align: center;
+            font-weight: bold;
+            color: var(--color-secondary);
+            font-size: 1.2em;
+        }
+        .score-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #ffe6e8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            background: #ffcccc;
+            transform: translateX(5px);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border: 3px solid var(--color-primary);
+            border-radius: 50%;
+        }
+        .timeline-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(227, 6, 19, 0.3);
+        }
+        .highlight-box h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .info-card small {
+            color: #fff;
+            opacity: 0.8;
+        }
+        .info-card-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(227, 6, 19, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(227, 6, 19, 0.5);
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; flex-direction: column; }
+            .main-grid { grid-template-columns: 1fr; }
+            .top-bar { flex-direction: column; gap: 10px; padding: 10px; }
+            .lang-switcher { justify-content: center; }
+            body { padding-top: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- POPUP MODAL HTML -->
+    <div class="modal-overlay" id="introModal">
+        <div class="modal-content">
+            <span class="close-popup" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2>Communication on pass.gov.az</h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-text">
+                    <p>Dear colleagues,</p>
+                    <p>Please find attached a detailed instructions document containing a step-by-step guide on how to register and work with the pass.gov.az portal. The instructions are designed to ensure a smooth and clear registration process for all users.</p>
+                    
+                    <p class="text-highlight">We would like to emphasize that registration on the portal must be completed personally by each individual user. Employers, including the bank, cannot and should not complete the registration on behalf of employees, as the account is strictly personal.</p>
+                    
+                    <p>Additionally, please note that registration must be completed using a personal email address or personal phone number. Corporate email addresses must not be used for this purpose.</p>
+                    
+                    <p>If you have any questions or need additional assistance, please do not hesitate to contact us — we are happy to support you.</p>
+                </div>
+                
+                <div class="modal-benefits">
+                    <h4>Key benefits of using the pass.gov.az portal:</h4>
+                    <ul>
+                        <li>A streamlined, "one-stop-shop" process for highly skilled migrant applications.</li>
+                        <li>Simplified access to residence and work permits, including digital processing.</li>
+                        <li>Multilingual interface (Azerbaijani, English, Russian, Turkish) for easy access.</li>
+                        <li>Reduced bureaucracy and faster processing of applications.</li>
+                        <li>Additional benefits for employees with more than 2 years of continuous work: eligibility for permanent residence, work permit exemptions for high-skilled roles, and simplified temporary residence permit extensions.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" id="continueBtn">Continue to the main page</button>
+            </div>
+        </div>
+    </div>
+    <!-- END POPUP HTML -->
+
+    <!-- UPDATED TOP BAR WITH TEXT LOGO -->
+    <div class="top-bar">
+        <div class="birbank-logo">
+            Birbank | Internal Communication
+        </div>
+        <nav class="lang-switcher">
+            <button data-lang-code="en" class="active">EN</button>
+            <button data-lang-code="az">AZ</button>
+            <button data-lang-code="ru">RU</button>
+            <button data-lang-code="kz">KZ</button>
+            <button data-lang-code="tr">TR</button>
+        </nav>
+    </div>
+    
+    <div class="container">
+        <!-- (Mövcud Səhifə Məzmunu Olduğu Kimi Qalır) -->
+        <header>
+            <h1>
+                <i class="fas fa-globe-europe"></i>
+                <span data-lang="program_title">Highly Skilled Migrant Program</span>
+            </h1>
+            <p class="subtitle" data-lang="decree_info">Established by the Decree of the President of the Republic of Azerbaijan dated June 6, 2024.</p>
+        </header>
+        <div class="highlight-box card-row">
+            <h3 data-lang="purpose_title"><i class="fas fa-bullseye"></i> Program Purpose</h3>
+            <p data-lang="purpose_text">To expand the pathways for highly skilled foreigners and stateless persons to engage in paid labor activity in the Republic of Azerbaijan.</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-number">3</div>
+                    <div data-lang="temp_res_year_unit">YEARS</div>
+                    <small data-lang="temp_res_year">Temporary Residence</small>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-number">70</div>
+                    <div data-lang="passing_score_unit">POINTS</div>
+                    <small data-lang="passing_score_label">Passing Score</small>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-number">2</div>
+                    <div data-lang="perm_res_year_unit">YEARS</div>
+                    <small data-lang="perm_res_year">Permanent Residence</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid card-row"> 
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-id-card"></i></div>
+                    <div class="card-title" data-lang="benefit_work_permit_title">Exemption from Work Permit</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-check-circle"></i></div>
+                    <div><strong data-lang="benefit_item_1_title">Electronic Document</strong><p data-lang="benefit_item_1_text">Winners who have received an electronic document confirming that they have been considered highly skilled migrants are exempted from the requirement to obtain a work permit.</p></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-briefcase"></i></div>
+                    <div><strong data-lang="benefit_item_2_title">Field of Expertise</strong><p data-lang="benefit_item_2_text">A work permit is not required to engage in labor activities in their field of expertise.</p></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-home"></i></div>
+                    <div class="card-title" data-lang="benefit_residence_title">Residence Concessions</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div><strong data-lang="benefit_item_3_title">Temporary Residence</strong><p data-lang="benefit_item_3_text">Temporary residence permit for up to 3 years can be obtained within a shorter period.</p></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-plane-departure"></i></div>
+                    <div><strong data-lang="benefit_item_4_title">Freedom to Travel</strong><p data-lang="benefit_item_4_text">The restriction of being outside the country for more than 90 days in any 180 days does not apply.</p></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-star"></i></div>
+                    <div><strong data-lang="benefit_item_5_title">Permanent Residence</strong><p data-lang="benefit_item_5_text">Can apply for a permanent residence permit after continuously living for 2 years.</p></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <div class="card-title" data-lang="benefit_family_title">Concessions for Family Members</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-user-friends"></i></div>
+                    <div><strong data-lang="benefit_item_6_title">Family Composition</strong><p data-lang="benefit_item_6_text">Spouse, children (under 18/disabled), and parents under custody.</p></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+                    <div><strong data-lang="benefit_item_7_title">Fast Process</strong><p data-lang="benefit_item_7_text">Temporary and permanent residence permits are obtained in a shorter period.</p></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-briefcase"></i></div>
+                    <div><strong data-lang="benefit_item_8_title">Work Permit</strong><p data-lang="benefit_item_8_text">Spouse and children under 23 can obtain a work permit under preferential conditions.</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="card card-row">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <div class="card-title" data-lang="criteria_title">Evaluation Criteria</div>
+            </div>
+            <table class="criteria-table">
+                <tr><td data-lang="criteria_1"><i class="fas fa-star" style="color: var(--color-primary);"></i> Experience in the field of expertise</td><td><span class="score-badge">0 - 35</span></td></tr>
+                <tr><td data-lang="criteria_2"><i class="fas fa-flag" style="color: var(--color-primary);"></i> Alignment with the directions of socio-economic development of the country</td><td><span class="score-badge">0 - 20</span></td></tr>
+                <tr><td data-lang="criteria_3"><i class="fas fa-graduation-cap" style="color: var(--color-primary);"></i> Education</td><td><span class="score-badge">0 - 15</span></td></tr>
+                <tr><td data-lang="criteria_4"><i class="fas fa-money-bill-wave" style="color: var(--color-primary);"></i> Financial security</td><td><span class="score-badge">0 - 15</span></td></tr>
+                <tr><td data-lang="criteria_5"><i class="fas fa-chart-bar" style="color: var(--color-primary);"></i> Positive impact on the domestic labor market</td><td><span class="score-badge">0 - 10</span></td></tr>
+                <tr><td data-lang="criteria_6"><i class="fas fa-language" style="color: var(--color-primary);"></i> Foreign language skills</td><td><span class="score-badge">0 - 5</span></td></tr>
+            </table>
+            <div style="text-align: center; margin-top: 25px; padding: 20px; background: #ffe6e8; border-radius: 12px;">
+                <h3 style="color: var(--color-primary); margin-bottom: 10px;"><i class="fas fa-trophy"></i> <span data-lang="passing_score_label">Passing Score</span></h3>
+                <div style="font-size: 3em; font-weight: bold; color: var(--color-primary);">70</div>
+                <p style="color: #666;" data-lang="criteria_passing_score_caption">Minimum score to be considered a highly skilled migrant</p>
+            </div>
+        </div>
+        <div class="card card-row">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="card-title" data-lang="registration_title">Registration Process</div>
+            </div>
+            
+            <div class="highlight-box" style="background: linear-gradient(135deg, #FF6F61, #E30613);">
+                <h3 data-lang="reg_info_title"><i class="fas fa-exclamation-triangle"></i> IMPORTANT INFORMATION</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check"></i> <span data-lang="reg_info_1">Each employee must complete the registration personally</span></li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check"></i> <span data-lang="reg_info_2">Use only a personal email address or personal phone number</span></li>
+                    <li><i class="fas fa-times"></i> <span data-lang="reg_info_3">Do not use corporate email</span></li>
+                </ul>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item"><strong data-lang="step_1"><span class="timeline-number">1</span>Personal details</strong><p data-lang="step_1_desc">Your basic personal information: name, date of birth, nationality, gender, etc.</p></div>
+                <div class="timeline-item"><strong data-lang="step_2"><span class="timeline-number">2</span>Document details</strong><p data-lang="step_2_desc">Information about your passport or ID</p></div>
+                <div class="timeline-item"><strong data-lang="step_3"><span class="timeline-number">3</span>Educational background</strong><p data-lang="step_3_desc">Your degrees, universities, study dates, diplomas</p></div>
+                <div class="timeline-item"><strong data-lang="step_4"><span class="timeline-number">4</span>Job details</strong><p data-lang="step_4_desc">Your work experience: companies, job titles, dates, responsibilities</p></div>
+                <div class="timeline-item"><strong data-lang="step_5"><span class="timeline-number">5</span>Language skills</strong><p data-lang="step_5_desc">Languages you know, your level, certificates if available</p></div>
+                <div class="timeline-item"><strong data-lang="step_6"><span class="timeline-number">6</span>Connection with Azerbaijan</strong><p data-lang="step_6_desc">Any ties you have: previous visits, business relations, relatives, job offers, etc.</p></div>
+                <div class="timeline-item"><strong data-lang="step_7"><span class="timeline-number">7</span>Financial security</strong><p data-lang="step_7_desc">Your income, savings, financial documents, proof you can support yourself</p></div>
+                <div class="timeline-item"><strong data-lang="step_8"><span class="timeline-number">8</span>Family members</strong><p data-lang="step_8_desc">Information about your spouse, children, or dependents — if applicable</p></div>
+                <div class="timeline-item"><strong data-lang="step_9"><span class="timeline-number">9</span>Address details</strong><p data-lang="step_9_desc">Your current residential address and possibly permanent address</p></div>
+                <div class="timeline-item"><strong data-lang="step_10"><span class="timeline-number">10</span>Other information</strong><p data-lang="step_10_desc">Extra details like achievements, certificates, awards, publications</p></div>
+                <div class="timeline-item"><strong data-lang="step_11"><span class="timeline-number">11</span>Your contact details</strong><p data-lang="step_11_desc">Your phone number, email, and other contact methods</p></div>
+                <div class="timeline-item"><strong data-lang="step_12"><span class="timeline-number">12</span>Additional notes</strong><p data-lang="step_12_desc">Anything else you want to add, comments, clarifications</p></div>
+            </div>
+        </div>
+        <div class="footer">
+            <h3 style="color: var(--color-primary); margin-bottom: 15px;" data-lang="footer_title"><i class="fas fa-laptop"></i> For Application</h3>
+            <p style="margin-bottom: 20px; color: #666;" data-lang="footer_text">To apply for the program, please visit the official website</p>
+            <a href="https://pass.gov.az" class="btn" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-lang="footer_link_text">pass.gov.az</span></a>
+            <p style="margin-top: 20px; color: #999; font-size: 0.9em;" data-lang="footer_copyright">© 2025 Republic of Azerbaijan - Highly Skilled Migrant Program</p>
+        </div>
+    </div>
+
+    <script>
+        // Language Translations Object (Qısaldılmış versiyası, kodun tam işləməsi üçün yuxarıdakı orijinal koddakı kimi saxlamaq olar)
+        const translations = {
+            'en': {
+                'program_title': 'Highly Skilled Migrant Program',
+                'decree_info': 'Established by the Decree of the President of the Republic of Azerbaijan dated June 6, 2024.',
+                'purpose_title': 'Program Purpose',
+                'purpose_text': 'To expand the pathways for highly skilled foreigners and stateless persons to engage in paid labor activity in the Republic of Azerbaijan.',
+                'temp_res_year': 'Temporary Residence',
+                'perm_res_year': 'Permanent Residence',
+                'temp_res_year_unit': 'YEARS',
+                'perm_res_year_unit': 'YEARS',
+                'passing_score_label': 'Passing Score',
+                'passing_score_unit': 'POINTS',
+                'benefit_work_permit_title': 'Exemption from Work Permit',
+                'benefit_item_1_title': 'Electronic Document',
+                'benefit_item_1_text': 'Winners who have received an electronic document confirming that they have been considered highly skilled migrants are exempted from the requirement to obtain a work permit.',
+                'benefit_item_2_title': 'Field of Expertise',
+                'benefit_item_2_text': 'A work permit is not required to engage in labor activities in their field of expertise.',
+                'benefit_residence_title': 'Residence Concessions',
+                'benefit_item_3_title': 'Temporary Residence',
+                'benefit_item_3_text': 'Temporary residence permit for up to 3 years can be obtained within a shorter period.',
+                'benefit_item_4_title': 'Freedom to Travel',
+                'benefit_item_4_text': 'The restriction of being outside the country for more than 90 days in any 180 days does not apply.',
+                'benefit_item_5_title': 'Permanent Residence',
+                'benefit_item_5_text': 'Can apply for a permanent residence permit after continuously living for 2 years.',
+                'benefit_family_title': 'Concessions for Family Members',
+                'benefit_item_6_title': 'Family Composition',
+                'benefit_item_6_text': 'Spouse, children (under 18/disabled), and parents under custody.',
+                'benefit_item_7_title': 'Fast Process',
+                'benefit_item_7_text': 'Temporary and permanent residence permits are obtained in a shorter period.',
+                'benefit_item_8_title': 'Work Permit',
+                'benefit_item_8_text': 'Spouse and children under 23 can obtain a work permit under preferential conditions.',
+                'criteria_title': 'Evaluation Criteria',
+                'criteria_1': 'Experience in the field of expertise',
+                'criteria_2': 'Alignment with the directions of socio-economic development of the country',
+                'criteria_3': 'Education',
+                'criteria_4': 'Financial security',
+                'criteria_5': 'Positive impact on the domestic labor market',
+                'criteria_6': 'Foreign language skills',
+                'criteria_passing_score_caption': 'Minimum score to be considered a highly skilled migrant',
+                'registration_title': 'Registration Process',
+                'reg_info_title': 'IMPORTANT INFORMATION',
+                'reg_info_1': 'Each employee must complete the registration personally',
+                'reg_info_2': 'Use only a personal email address or personal phone number',
+                'reg_info_3': 'Do not use corporate email',
+                'step_1': 'Personal details',
+                'step_1_desc': 'Your basic personal information: name, date of birth, nationality, gender, etc.',
+                'step_2': 'Document details',
+                'step_2_desc': 'Information about your passport or ID',
+                'step_3': 'Educational background',
+                'step_3_desc': 'Your degrees, universities, study dates, diplomas',
+                'step_4': 'Job details',
+                'step_4_desc': 'Your work experience: companies, job titles, dates, responsibilities',
+                'step_5': 'Language skills',
+                'step_5_desc': 'Languages you know, your level, certificates if available',
+                'step_6': 'Connection with Azerbaijan',
+                'step_6_desc': 'Any ties you have: previous visits, business relations, relatives, job offers, etc.',
+                'step_7': 'Financial security',
+                'step_7_desc': 'Your income, savings, financial documents, proof you can support yourself',
+                'step_8': 'Family members',
+                'step_8_desc': 'Information about your spouse, children, or dependents — if applicable',
+                'step_9': 'Address details',
+                'step_9_desc': 'Your current residential address and possibly permanent address',
+                'step_10': 'Other information',
+                'step_10_desc': 'Extra details like achievements, certificates, awards, publications',
+                'step_11': 'Your contact details',
+                'step_11_desc': 'Your phone number, email, and other contact methods',
+                'step_12': 'Additional notes',
+                'step_12_desc': 'Anything else you want to add, comments, clarifications',
+                'footer_title': 'For Application',
+                'footer_text': 'To apply for the program, please visit the official website',
+                'footer_link_text': 'pass.gov.az',
+                'footer_copyright': '© 2025 Republic of Azerbaijan - Highly Skilled Migrant Program'
+            },
+            'az': {
+                'program_title': 'Yüksək İxtisaslı Miqrant Proqramı',
+                'decree_info': 'Azərbaycan Respublikası Prezidentinin 6 İyun 2024-cü il tarixli Fərmanı',
+                'purpose_title': 'Proqramın Məqsədi',
+                'purpose_text': 'Yüksək ixtisaslı əcnəbilərin və vətəndaşlığı olmayan şəxslərin Azərbaycan Respublikasında ödənişli əmək fəaliyyəti ilə məşğul olmaq imkanlarını genişləndirmək',
+                'temp_res_year': 'Müvəqqəti İqamət',
+                'perm_res_year': 'Daimi İqamət üçün',
+                'temp_res_year_unit': 'İL',
+                'perm_res_year_unit': 'İL',
+                'passing_score_label': 'Keçid Balı',
+                'passing_score_unit': 'BAL',
+                'benefit_work_permit_title': 'İş İcazəsindən Azadolma',
+                'benefit_item_1_title': 'Elektron Sənəd',
+                'benefit_item_1_text': 'Yüksək ixtisaslı miqrant hesab olunduğunu təsdiq edən elektron sənəd alan qalib işçilər iş icazəsi almaq tələbindən azaddır',
+                'benefit_item_2_title': 'İxtisas Sahəsi',
+                'benefit_item_2_text': 'Öz ixtisas sahəsində əmək fəaliyyəti ilə məşğul olmaq üçün iş icazəsi tələb olunmur',
+                'benefit_residence_title': 'İqamət İmtiyazları',
+                'benefit_item_3_title': 'Müvəqqəti İqamət',
+                'benefit_item_3_text': '3 ilədək müvəqqəti qalma icazəsi daha qısa müddətdə əldə edilə bilər',
+                'benefit_item_4_title': 'Səfər Azadlığı',
+                'benefit_item_4_text': '180 gün ərzində 90 gündən çox ölkə xaricində olmaq məhdudiyyəti tətbiq edilmir',
+                'benefit_item_5_title': 'Daimi İqamət',
+                'benefit_item_5_text': '2 il fasiləsiz yaşadıqdan sonra daimi qalma icazəsi üçün müraciət edə bilər',
+                'benefit_family_title': 'Ailə Üzvləri üçün İmtiyazlar',
+                'benefit_item_6_title': 'Ailə Tərkibi',
+                'benefit_item_6_text': 'Həyat yoldaşı, 18 yaşınadək uşaqlar, əlil uşaqlar və himayəsində olan valideynlər',
+                'benefit_item_7_title': 'Sürətli Prosess',
+                'benefit_item_7_text': 'Müvəqqəti və daimi qalma icazələri daha qısa müddətdə əldə edilir',
+                'benefit_item_8_title': 'İş İcazəsi',
+                'benefit_item_8_text': 'Həyat yoldaşı və 23 yaşınadək uşaqlar üstünlük şərtləri ilə iş icazəsi əldə edə bilər',
+                'criteria_title': 'Qiymətləndirmə Meyarları',
+                'criteria_1': 'İxtisas sahəsində təcrübə',
+                'criteria_2': 'Ölkənin sosial-iqtisadi inkişaf istiqamətləri ilə uyğunluq',
+                'criteria_3': 'Təhsil',
+                'criteria_4': 'Maddi təminat',
+                'criteria_5': 'Daxili əmək bazarına müsbət təsir',
+                'criteria_6': 'Xarici dil bilikləri',
+                'criteria_passing_score_caption': 'Yüksək ixtisaslı miqrant hesab olunmaq üçün minimum bal',
+                'registration_title': 'Qeydiyyat Prosesi',
+                'reg_info_title': 'ƏHƏMİYYƏTLİ MƏLUMAT',
+                'reg_info_1': 'Hər bir işçi qeydiyyatı şəxsən tamamlamalıdır',
+                'reg_info_2': 'Yalnız şəxsi e-poçt və ya telefon nömrəsi istifadə edin',
+                'reg_info_3': 'Korporativ e-poçtdan istifadə etməyin',
+                'step_1': 'Şəxsi Məlumatlar',
+                'step_1_desc': 'Adınız, doğum tarixiniz, milliyyətiniz, cinsiniz və s.',
+                'step_2': 'Sənəd Məlumatları',
+                'step_2_desc': 'Pasport və ya şəxsiyyət vəsiqəsi haqqında məlumat',
+                'step_3': 'Təhsil Səviyyəsi',
+                'step_3_desc': 'Diplomlarınız, universitetlər, təhsil tarixləri',
+                'step_4': 'İş Təcrübəsi',
+                'step_4_desc': 'Şirkətlər, vəzifələr, tarixlər, məsuliyyətlər',
+                'step_5': 'Dil Bilikləri',
+                'step_5_desc': 'Bildiyiniz dillər, səviyyə, sertifikatlar',
+                'step_6': 'Azərbaycanla Əlaqə',
+                'step_6_desc': 'Əvvəlki səfərlər, biznes əlaqələri, qohumlar',
+                'step_7': 'Maddi Təminat',
+                'step_7_desc': 'Gəlir, əmanətlər, maliyyə sənədləri',
+                'step_8': 'Ailə Üzvləri',
+                'step_8_desc': 'Həyat yoldaşı, uşaqlar, asılı olanlar',
+                'step_9': 'Ünvan Məlumatları',
+                'step_9_desc': 'Mövcud yaşayış ünvanınız',
+                'step_10': 'Digər Məlumatlar',
+                'step_10_desc': 'Nailiyyətlər, sertifikatlar, mükafatlar',
+                'step_11': 'Əlaqə Məlumatları',
+                'step_11_desc': 'Telefon nömrəsi, e-poçt və digər əlaqə üsulları',
+                'step_12': 'Əlavə Qeydlər',
+                'step_12_desc': 'Əlavə etmək istədiyiniz hər hansı məlumat',
+                'footer_title': 'Müraciət üçün',
+                'footer_text': 'Proqrama müraciət etmək üçün rəsmi sayta daxil olun',
+                'footer_link_text': 'pass.gov.az',
+                'footer_copyright': '© 2025 Azərbaycan Respublikası - Highly Skilled Migrant Program'
+            },
+            'ru': {
+                'program_title': 'Программа для Высококвалифицированных Мигрантов',
+                'decree_info': 'Утверждена Указом Президента Азербайджанской Республики от 6 июня 2024 года.',
+                'purpose_title': 'Цель Программы',
+                'purpose_text': 'Расширение возможностей для высококвалифицированных иностранцев и лиц без гражданства заниматься оплачиваемой трудовой деятельностью в Азербайджанской Республике.',
+                'temp_res_year': 'Временное проживание',
+                'perm_res_year': 'Для ПМЖ',
+                'temp_res_year_unit': 'ЛЕТ',
+                'perm_res_year_unit': 'ГОДА',
+                'passing_score_label': 'Проходной балл',
+                'passing_score_unit': 'БАЛЛОВ',
+                'benefit_work_permit_title': 'Освобождение от Разрешения на Работу',
+                'benefit_item_1_title': 'Электронный Документ',
+                'benefit_item_1_text': 'Победители, получившие электронный документ, подтверждающий их статус высококвалифицированного мигранта, освобождаются от требования получения разрешения на работу.',
+                'benefit_item_2_title': 'Сфера Экспертизы',
+                'benefit_item_2_text': 'Разрешение на работу не требуется для осуществления трудовой деятельности в своей сфере экспертизы.',
+                'benefit_residence_title': 'Льготы на Проживание',
+                'benefit_item_3_title': 'Временное Проживание',
+                'benefit_item_3_text': 'Временный вид на жительство на срок до 3 лет может быть получен в более короткий срок.',
+                'benefit_item_4_title': 'Свобода Передвижения',
+                'benefit_item_4_text': 'Ограничение нахождения за пределами страны более 90 дней в течение 180 дней не применяется.',
+                'benefit_item_5_title': 'Постоянное Проживание',
+                'benefit_item_5_text': 'Может подать заявление на постоянный вид на жительство после непрерывного проживания в течение 2 лет.',
+                'benefit_family_title': 'Льготы для Членов Семьи',
+                'benefit_item_6_title': 'Состав Семьи',
+                'benefit_item_6_text': 'Супруг(а), дети (до 18 лет/инвалиды) и родители на попечении.',
+                'benefit_item_7_title': 'Ускоренный Процесс',
+                'benefit_item_7_text': 'Временный и постоянный виды на жительство получаются в более короткий срок.',
+                'benefit_item_8_title': 'Разрешение на Работу',
+                'benefit_item_8_text': 'Супруг(а) и дети до 23 лет могут получить разрешение на работу на льготных условиях.',
+                'criteria_title': 'Критерии Оценки',
+                'criteria_1': 'Опыт работы в сфере экспертизы',
+                'criteria_2': 'Соответствие направлениям социально-экономического развития страны',
+                'criteria_3': 'Образование',
+                'criteria_4': 'Финансовая обеспеченность',
+                'criteria_5': 'Положительное влияние на внутренний рынок труда',
+                'criteria_6': 'Навыки владения иностранным языком',
+                'criteria_passing_score_caption': 'Минимальный балл для признания высококвалифицированным мигрантом',
+                'registration_title': 'Процесс Регистрации',
+                'reg_info_title': 'ВАЖНАЯ ИНФОРМАЦИЯ',
+                'reg_info_1': 'Каждый сотрудник должен пройти регистрацию лично',
+                'reg_info_2': 'Используйте только личный адрес электронной почты или личный номер телефона',
+                'reg_info_3': 'Не используйте корпоративную электронную почту',
+                'step_1': 'Личные данные',
+                'step_1_desc': 'Ваша основная личная информация: имя, дата рождения, национальность, пол и т. д.',
+                'step_2': 'Сведения о документе',
+                'step_2_desc': 'Информация о вашем паспорте или удостоверении личности',
+                'step_3': 'Образование',
+                'step_3_desc': 'Ваши степени, университеты, даты обучения, дипломы',
+                'step_4': 'Сведения о работе',
+                'step_4_desc': 'Ваш опыт работы: компании, должности, даты, обязанности',
+                'step_5': 'Языковые навыки',
+                'step_5_desc': 'Языки, которые вы знаете, ваш уровень, сертификаты при наличии',
+                'step_6': 'Связь с Азербайджаном',
+                'step_6_desc': 'Любые ваши связи: предыдущие визиты, деловые отношения, родственники, предложения о работе и т. д.',
+                'step_7': 'Финансовая обеспеченность',
+                'step_7_desc': 'Ваш доход, сбережения, финансовые документы, подтверждение того, что вы можете себя обеспечить',
+                'step_8': 'Члены семьи',
+                'step_8_desc': 'Информация о вашем супруге, детях или иждивенцах — если применимо',
+                'step_9': 'Адресные данные',
+                'step_9_desc': 'Ваш текущий адрес проживания и, возможно, постоянный адрес',
+                'step_10': 'Прочая информация',
+                'step_10_desc': 'Дополнительные сведения, такие как достижения, сертификаты, награды, публикации',
+                'step_11': 'Ваши контактные данные',
+                'step_11_desc': 'Ваш номер телефона, адрес электронной почты и другие способы связи',
+                'step_12': 'Дополнительные примечания',
+                'step_12_desc': 'Все, что вы хотите добавить, комментарии, пояснения',
+                'footer_title': 'Для Подачи Заявки',
+                'footer_text': 'Для подачи заявки на участие в программе, пожалуйста, посетите официальный сайт',
+                'footer_link_text': 'pass.gov.az',
+                'footer_copyright': '© 2025 Азербайджанская Республика - Программа для Высококвалифицированных Мигрантов'
+            },
+            'kz': {
+                'program_title': 'Жоғары Білікті Көшіп Келушілер Бағдарламасы',
+                'decree_info': 'Әзірбайжан Республикасы Президентінің 2024 жылғы 6 маусымдағы Жарлығы',
+                'purpose_title': 'Бағдарламаның Мақсаты',
+                'purpose_text': 'Жоғары білікті шетелдіктер мен азаматтығы жоқ адамдардың Әзірбайжан Республикасында ақылы еңбек қызметімен айналысу мүмкіндіктерін кеңейту.',
+                'temp_res_year': 'Уақытша Тұру',
+                'perm_res_year': 'Тұрақты Тұруға',
+                'temp_res_year_unit': 'ЖЫЛ',
+                'perm_res_year_unit': 'ЖЫЛ',
+                'passing_score_label': 'Өту Ұпайы',
+                'passing_score_unit': 'ҰПАЙ',
+                'benefit_work_permit_title': 'Жұмыс Рұқсатынан Босату',
+                'benefit_item_1_title': 'Электрондық Құжат',
+                'benefit_item_1_text': 'Жоғары білікті көшіп келуші болып саналғанын растайтын электрондық құжат алған жеңімпаздар жұмыс рұқсатын алу талабынан босатылады.',
+                'benefit_item_2_title': 'Сараптама Саласы',
+                'benefit_item_2_text': 'Өз мамандық саласында еңбек қызметімен айналысу үшін жұмыс рұқсаты талап етілмейді.',
+                'benefit_residence_title': 'Тұру Жеңілдіктері',
+                'benefit_item_3_title': 'Уақытша Тұру',
+                'benefit_item_3_text': '3 жылға дейінгі уақытша тұру рұқсатын қысқа мерзімде алуға болады.',
+                'benefit_item_4_title': 'Саяхат Еркіндігі',
+                'benefit_item_4_text': '180 күн ішінде 90 күннен артық елден тыс болу шектеуі қолданылмайды.',
+                'benefit_item_5_title': 'Тұрақты Тұру',
+                'benefit_item_5_text': '2 жыл үздіксіз тұрғаннан кейін тұрақты тұру рұқсатына өтініш бере алады.',
+                'benefit_family_title': 'Отбасы Мүшелері Үшін Жеңілдіктер',
+                'benefit_item_6_title': 'Отбасы Құрамы',
+                'benefit_item_6_text': 'Жұбайы, балалары (18 жасқа дейінгі/мүгедек) және қамқорлығындағы ата-аналары.',
+                'benefit_item_7_title': 'Жедел Процесс',
+                'benefit_item_7_text': 'Уақытша және тұрақты тұру рұқсаттары қысқа мерзімде алынады.',
+                'benefit_item_8_title': 'Жұмыс Рұқсаты',
+                'benefit_item_8_text': 'Жұбайы мен 23 жасқа дейінгі балалары жеңілдік шарттарымен жұмыс рұқсатын ала алады.',
+                'criteria_title': 'Бағалау Критерийлері',
+                'criteria_1': 'Сараптама саласындағы тәжірибе',
+                'criteria_2': 'Елдің әлеуметтік-экономикалық даму бағыттарына сәйкестік',
+                'criteria_3': 'Білім',
+                'criteria_4': 'Қаржылық Қауіпсіздік',
+                'criteria_5': 'Ішкі еңбек нарығына оң әсер',
+                'criteria_6': 'Шет тілі дағдылары',
+                'criteria_passing_score_caption': 'Жоғары білікті көшіп келуші болып саналу үшін минималды ұпай',
+                'registration_title': 'Тіркеу Процесі',
+                'reg_info_title': 'МАҢЫЗДЫ АҚПАРАТ',
+                'reg_info_1': 'Әрбір қызметкер тіркеуді жеке аяқтауы керек',
+                'reg_info_2': 'Тек жеке электрондық поштаны немесе жеке телефон нөмірін пайдаланыңыз',
+                'reg_info_3': 'Корпоративті электрондық поштаны пайдаланбаңыз',
+                'step_1': 'Жеке Мәліметтер',
+                'step_1_desc': 'Сіздің негізгі жеке ақпаратыңыз: аты-жөні, туған күні, азаматтығы, жынысы және т.б.',
+                'step_2': 'Құжат Мәліметтері',
+                'step_2_desc': 'Төлқұжатыңыз немесе жеке куәлігіңіз туралы ақпарат',
+                'step_3': 'Білім Деңгейі',
+                'step_3_desc': 'Сіздің дипломдарыңыз, университеттер, оқу күндері, дипломдар',
+                'step_4': 'Жұмыс Тәжірибесі',
+                'step_4_desc': 'Сіздің жұмыс тәжірибеңіз: компаниялар, лауазымдар, күндер, міндеттер',
+                'step_5': 'Тіл Дағдылары',
+                'step_5_desc': 'Сіз білетін тілдер, деңгейіңіз, бар болса сертификаттар',
+                'step_6': 'Әзірбайжанмен Байланыс',
+                'step_6_desc': 'Сізде бар кез келген байланыс: бұрынғы сапарлар, іскерлік қарым-қатынастар, туыстар, жұмыс ұсыныстары və т.б.',
+                'step_7': 'Қаржылық Қауіпсіздік',
+                'step_7_desc': 'Сіздің кірісіңіз, жинақтарыңыз, қаржылық құжаттарыңыз, өзіңізді қамтамасыз ете алатыныңызды растау',
+                'step_8': 'Отбасы Мүшелері',
+                'step_8_desc': 'Жұбайыңыз, балаларыңыз немесе асырауыңыздағы адамдар туралы ақпарат — егер бар болса',
+                'step_9': 'Мекенжай Мәліметтері',
+                'step_9_desc': 'Сіздің ағымдағы тұрғылықты мекенжайыңыз және мүмкін тұрақты мекенжайыңыз',
+                'step_10': 'Басқа Ақпарат',
+                'step_10_desc': 'Жетістіктер, сертификаттар, марапаттар, жарияланымдар сияқты қосымша мәліметтер',
+                'step_11': 'Сіздің Байланыс Мәліметтеріңіз',
+                'step_11_desc': 'Сіздің телефон нөміріңіз, электрондық поштаңыз və басқа байланыс әдістеріңіз',
+                'step_12': 'Қосымша Ескертулер',
+                'step_12_desc': 'Қосуды қалайтын кез келген басқа ақпарат, түсініктемелер, нақтылаулар',
+                'footer_title': 'Өтініш Беру Үшін',
+                'footer_text': 'Бағдарламаға өтініш беру üçün rəsmi сайтқа кіріңіз',
+                'footer_link_text': 'pass.gov.az',
+                'footer_copyright': '© 2025 Әзірбайжан Республикасы - Жоғары Білікті Көшіп Келушілер Бағдарламасы'
+            },
+            'tr': {
+                'program_title': 'Yüksek Nitelikli Göçmen Programı',
+                'decree_info': 'Azerbaycan Cumhuriyeti Cumhurbaşkanı\'nın 6 Haziran 2024 tarihli Kararnamesi ile kurulmuştur.',
+                'purpose_title': 'Programın Amacı',
+                'purpose_text': 'Yüksek nitelikli yabancıların ve vatansız kişilerin Azerbaycan Cumhuriyeti\'nde ücretli iş faaliyetinde bulunma yollarını genişletmek.',
+                'temp_res_year': 'Geçici İkamet',
+                'perm_res_year': 'Daimi İkamet İçin',
+                'temp_res_year_unit': 'YIL',
+                'perm_res_year_unit': 'YIL',
+                'passing_score_label': 'Geçme Puanı',
+                'passing_score_unit': 'PUAN',
+                'benefit_work_permit_title': 'Çalışma İzni Muafiyeti',
+                'benefit_item_1_title': 'Elektron Belge',
+                'benefit_item_1_text': 'Yüksek nitelikli göçmen kabul edildiğini onaylayan elektronik belge alanlar, çalışma izni alma zorunluluğundan muaftır.',
+                'benefit_item_2_title': 'Uzmanlık Alanı',
+                'benefit_item_2_text': 'Kendi uzmanlık alanında iş faaliyetinde bulunmak için çalışma izni gerekmez.',
+                'benefit_residence_title': 'İkamet İmtiyazları',
+                'benefit_item_3_title': 'Geçici İkamet',
+                'benefit_item_3_text': '3 yıla kadar geçici ikamet izni daha kısa sürede alınabilir.',
+                'benefit_item_4_title': 'Seyahat Özgürlüğü',
+                'benefit_item_4_text': '180 gün içinde 90 günden fazla ülke dışında kalma kısıtlaması uygulanmaz.',
+                'benefit_item_5_title': 'Daimi İkamet',
+                'benefit_item_5_text': '2 yıl kesintisiz yaşadıktan sonra daimi ikamet izni için başvurabilir.',
+                'benefit_family_title': 'Aile Üyeleri İçin İmtiyazlar',
+                'benefit_item_6_title': 'Aile Yapısı',
+                'benefit_item_6_text': 'Eş, çocuklar (18 yaş altı/engelli) ve velayet altındaki ebeveynler.',
+                'benefit_item_7_title': 'Hızlı Süreç',
+                'benefit_item_7_text': 'Geçici ve daimi ikamet izinleri daha kısa sürede alınır.',
+                'benefit_item_8_title': 'Çalışma İzni',
+                'benefit_item_8_text': 'Eş ve 23 yaş altı çocuklar imtiyazlı koşullarla çalışma izni alabilir.',
+                'criteria_title': 'Değerlendirme Kriterleri',
+                'criteria_1': 'Uzmanlık alanındaki deneyim',
+                'criteria_2': 'Ülkenin sosyo-ekonomik kalkınma yönelimleriyle uyum',
+                'criteria_3': 'Eğitim',
+                'criteria_4': 'Finansal güvenlik',
+                'criteria_5': 'Yerel işgücü piyasasına olumlu etki',
+                'criteria_6': 'Yabancı dil becerileri',
+                'criteria_passing_score_caption': 'Yüksek nitelikli göçmen kabul edilmek için minimum puan',
+                'registration_title': 'Kayıt Süreci',
+                'reg_info_title': 'ÖNEMLİ BİLGİ',
+                'reg_info_1': 'Her çalışan kaydı kişisel olarak tamamlamalıdır',
+                'reg_info_2': 'Yalnızca kişisel e-posta adresi veya kişisel telefon numarası kullanın',
+                'reg_info_3': 'Kurumsal e-posta kullanmayın',
+                'step_1': 'Kişisel Bilgiler',
+                'step_1_desc': 'Temel kişisel bilgileriniz: adınız, doğum tarihiniz, uyruğunuz, cinsiyetiniz vb.',
+                'step_2': 'Belge Detayları',
+                'step_2_desc': 'Pasaport veya kimlik kartınızla ilgili bilgiler',
+                'step_3': 'Eğitim Seviyesi',
+                'step_3_desc': 'Diplomlarınız, üniversiteler, eğitim tarihleri',
+                'step_4': 'İş Deneyimi',
+                'step_4_desc': 'İş deneyiminiz: şirketler, iş unvanları, tarihler, sorumluluklar',
+                'step_5': 'Dil Becerileri',
+                'step_5_desc': 'Bildiğiniz diller, seviyeniz, varsa sertifikalar',
+                'step_6': 'Azerbaycan ile Bağlantı',
+                'step_6_desc': 'Sahip olduğunuz herhangi bir bağ: önceki ziyaretler, iş ilişkileri, akrabalar, iş teklifleri vb.',
+                'step_7': 'Finansal Güvenlik',
+                'step_7_desc': 'Geliriniz, birikimleriniz, mali belgeleriniz, kendinizi geçindirebileceğinize dair kanıt',
+                'step_8': 'Aile Üyeleri',
+                'step_8_desc': 'Eşiniz, çocuklarınız veya bakmakla yükümlü olduklarınız hakkında bilgiler — varsa',
+                'step_9': 'Adres Bilgileri',
+                'step_9_desc': 'Mevcut ikamet adresiniz ve muhtemelen daimi adresiniz',
+                'step_10': 'Diğer Bilgiler',
+                'step_10_desc': 'Başarılar, sertifikalar, ödüller, yayınlar gibi ekstra detaylar',
+                'step_11': 'İletişim Bilgileriniz',
+                'step_11_desc': 'Telefon numaranız, e-posta adresiniz ve diğer iletişim yöntemleriniz',
+                'step_12': 'Ek Notlar',
+                'step_12_desc': 'Eklemek istediğiniz herhangi bir şey, yorumlar, açıklamalar',
+                'footer_title': 'Başvuru İçin',
+                'footer_text': 'Programa başvurmak için lütfen resmi web sitesini ziyaret edin',
+                'footer_link_text': 'pass.gov.az',
+                'footer_copyright': '© 2025 Azerbaycan Cumhuriyeti - Yüksek Nitelikli Göçmen Programı'
+            }
+        };
+
+        function switchLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang]');
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            document.querySelectorAll('.lang-switcher button').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.querySelector(`.lang-switcher button[data-lang-code="${lang}"]`).classList.add('active');
+            document.documentElement.lang = lang;
+        }
+
+        // POPUP LOGIC ADDED HERE
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('introModal');
+            const closeBtn = document.getElementById('closeModal');
+            const continueBtn = document.getElementById('continueBtn');
+
+            // Show modal on load
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 500); // Small delay for smooth entry
+
+            function closeModal() {
+                modal.classList.remove('active');
+            }
+
+            closeBtn.addEventListener('click', closeModal);
+            continueBtn.addEventListener('click', closeModal);
+
+            // Close when clicking outside content
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Language switcher logic
+            document.querySelectorAll('.lang-switcher button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const langCode = e.target.getAttribute('data-lang-code');
+                    switchLanguage(langCode);
+                });
+            });
+
+            // Existing Animations logic
+            switchLanguage('en'); 
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.card, .timeline-item, .highlight-box').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 30);
+            }
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const number = entry.target;
+                        const target = parseInt(number.textContent);
+                        animateCounter(number, target);
+                        counterObserver.unobserve(number);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.info-card-number').forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+</body>
+</html>
